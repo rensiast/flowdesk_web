@@ -230,7 +230,7 @@ function seed() {
 
   /* Project blueprints */
   const P = [
-    // client,   service, staff,   title,                      status,          created, dur/dl, revs, rating, priority, progress
+    // client, service, staff, title, status, created, dur/dl, revs, rating, priority, progress
     [
       'c_brew',
       's_gd',
