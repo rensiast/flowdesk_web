@@ -1841,21 +1841,36 @@ input[type=range] {
 }
 .star-input input {
   position: absolute;
+  width: 1px;
+  height: 1px;
   opacity: 0;
+  pointer-events: none;
 }
 .star-input label {
+  --star-fill: none;
   color: var(--track);
   cursor: pointer;
   transition: transform .15s, color .15s;
 }
+.star-input label svg {
+  fill: var(--star-fill);
+}
 .star-input label:hover {
   transform: scale(1.12);
 }
-.star-input input:checked ~ label, .star-input label:hover, .star-input label:hover ~ label {
+/* the selected rating */
+.star-input input:checked ~ label {
+  --star-fill: currentColor;
   color: #f5b400;
 }
-.star-input input:checked ~ label svg, .star-input label:hover svg, .star-input label:hover ~ label svg {
-  fill: currentColor;
+/* while a star is hovered, preview that rating instead of the selected one */
+.star-input:has(label:hover) label {
+  --star-fill: none;
+  color: var(--track);
+}
+.star-input:has(label:hover) label:hover, .star-input:has(label:hover) label:hover ~ label {
+  --star-fill: currentColor;
+  color: #f5b400;
 }
 
 /* ---------- Modal ---------- */
