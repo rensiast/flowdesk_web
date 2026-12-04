@@ -3246,15 +3246,19 @@ input[type=range] {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-wrap: nowrap;
+  gap: 3px;
   margin-top: 34px;
 }
 .flow-step {
   display: flex;
+  flex: 1 0 auto;
+  justify-content: center;
   align-items: center;
-  gap: 8px;
-  padding: 10px 16px 10px 10px;
+  gap: 6px;
+  padding: 7px 11px 7px 7px;
+  font-size: 13px;
+  white-space: nowrap;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 99px;
@@ -3264,18 +3268,23 @@ input[type=range] {
   animation-delay: var(--d);
 }
 .flow-step span {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   display: grid;
   place-items: center;
   border-radius: 50%;
   background: var(--grad);
   color: #fff;
-  font-size: 12px;
+  font-size: 11px;
 }
 .flow-arrow {
   color: var(--muted);
   display: grid;
+  flex-shrink: 0;
+}
+.flow-arrow svg {
+  width: 16px;
+  height: 16px;
 }
 .features {
   display: grid;
@@ -3392,6 +3401,12 @@ input[type=range] {
   }
 }
 @media (max-width: 1024px) {
+  .flow {
+    flex-wrap: wrap;
+  }
+  .flow-step {
+    flex-grow: 0;
+  }
   .sidebar {
     transform: translateX(-100%);
     box-shadow: var(--shadow-lg);
